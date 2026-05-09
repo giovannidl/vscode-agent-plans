@@ -1,0 +1,42 @@
+{
+  "name": "agent-plans",
+  "displayName": "Agent Plans",
+  "description": "Acceso rápido a los archivos de planes en tmp/agent-artifacts/plans.",
+  "version": "0.3.0",
+  "publisher": "gdelucca",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "agentPlans.revealInExplorer",
+        "title": "Agent Plans: Reveal in Explorer"
+      },
+      {
+        "command": "agentPlans.openActivePlan",
+        "title": "Agent Plans: Open Active Plan"
+      },
+      {
+        "command": "agentPlans.openAnyPlan",
+        "title": "Agent Plans: Open Any Plan"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.22.0",
+    "typescript": "^5.3.0"
+  }
+}

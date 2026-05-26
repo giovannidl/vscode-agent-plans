@@ -1,8 +1,8 @@
 {
   "name": "agent-plans",
   "displayName": "Agent Plans",
-  "description": "Acceso rápido a los archivos de planes en tmp/agent-artifacts/plans.",
-  "version": "0.3.0",
+  "description": "Acceso rápido a planes, épicas e ideas en docs/.",
+  "version": "0.8.0",
   "publisher": "gdelucca",
   "engines": {
     "vscode": "^1.85.0"
@@ -15,8 +15,8 @@
   "contributes": {
     "commands": [
       {
-        "command": "agentPlans.revealInExplorer",
-        "title": "Agent Plans: Reveal in Explorer"
+        "command": "agentPlans.openWorkspace",
+        "title": "Agent Plans: Open Workspace in New Window"
       },
       {
         "command": "agentPlans.openActivePlan",
@@ -25,8 +25,41 @@
       {
         "command": "agentPlans.openAnyPlan",
         "title": "Agent Plans: Open Any Plan"
+      },
+      {
+        "command": "agentPlans.openAnyEpic",
+        "title": "Agent Plans: Open Epic"
+      },
+      {
+        "command": "agentPlans.openAnyIdea",
+        "title": "Agent Plans: Open Idea"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "Agent Plans",
+      "properties": {
+        "agentPlans.workspacePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the workspace folder that contains plans, epics and ideas. Opened in a new window by 'Open Workspace in New Window'. Absolute paths (with optional ~) are used as-is; relative paths are searched within each workspace folder."
+        },
+        "agentPlans.plansPath": {
+          "type": "string",
+          "default": "docs/plans",
+          "description": "Path to the plans folder. Must contain the subfolders active, backlog, completed, discarded. Absolute paths (with optional ~) are used as-is; relative paths are searched within each workspace folder."
+        },
+        "agentPlans.epicsPath": {
+          "type": "string",
+          "default": "docs/epics",
+          "description": "Path to the epics folder. Flat folder of .md files (no subfolders). Absolute paths (with optional ~) are used as-is; relative paths are searched within each workspace folder."
+        },
+        "agentPlans.ideasPath": {
+          "type": "string",
+          "default": "docs/ideas",
+          "description": "Path to the ideas folder. Flat folder of .md files (no subfolders). Absolute paths (with optional ~) are used as-is; relative paths are searched within each workspace folder."
+        }
+      }
+    }
   },
   "scripts": {
     "compile": "tsc -p ./",
